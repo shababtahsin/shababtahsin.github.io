@@ -219,12 +219,19 @@ dialog button{position:absolute;top:8px;right:12px;min-height:44px;padding:0 14p
  <p>I'm open to business analyst, data analyst, BI, finance reporting and pricing roles in Perth, elsewhere in Australia and in the UAE.</p>
  <div class="mail"><a class="m" href="mailto:shabab94tahsin@gmail.com">shabab94tahsin@gmail.com</a><button id="copy" type="button">Copy email</button></div>
  </div>
- <div id="msg">
-  <h3>Send me an email</h3>
-  <a class="btn k" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shabab94tahsin@gmail.com&amp;su=Message%20from%20your%20website" target="_blank" rel="noopener">Write in Gmail</a>
-  <a class="btn" href="https://outlook.live.com/mail/0/deeplink/compose?to=shabab94tahsin@gmail.com&amp;subject=Message%20from%20your%20website" target="_blank" rel="noopener">Write in Outlook</a>
-  <a class="btn" href="mailto:shabab94tahsin@gmail.com?subject=Message%20from%20your%20website">Use my email app</a>
- </div></div>
+ <form id="msg" action="https://api.web3forms.com/submit" method="POST">
+  <h3>Send me a message</h3>
+  <input type="hidden" name="access_key" value="179e2577-fe56-4647-9589-1c2f551d3c04">
+  <input type="hidden" name="subject" value="New message from animusanalytics.com.au">
+  <input type="hidden" name="from_name" value="Animus Analytics website">
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <label>Your name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+  <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+  <label>Message<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+  <button class="btn k" type="submit">Send message</button>
+  <p id="said" role="status" hidden></p>
+  <p class="alt">Or write from <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shabab94tahsin@gmail.com&amp;su=Message%20from%20your%20website" target="_blank" rel="noopener">Gmail</a>, <a href="https://outlook.live.com/mail/0/deeplink/compose?to=shabab94tahsin@gmail.com&amp;subject=Message%20from%20your%20website" target="_blank" rel="noopener">Outlook</a> or <a href="mailto:shabab94tahsin@gmail.com?subject=Message%20from%20your%20website">your email app</a></p>
+ </form></div>
  <div class="foot"><a href="https://github.com/shababtahsin" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shah-tahsin" target="_blank" rel="noopener">LinkedIn</a><span>© 2026 Shah Tahsin</span></div>
 </div></section>
 
@@ -288,6 +295,10 @@ nav b{display:flex;align-items:center;gap:11px}
 @media(max-width:1100px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){#dash{padding-top:76px}}
 @media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr);gap:16px}}
+#msg label{display:grid;gap:6px;font-weight:600;font-size:15px}
+#msg input:not([type=hidden]):not([type=checkbox]),#msg textarea{font:500 16px "Schibsted Grotesk",sans-serif;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;box-sizing:border-box;resize:vertical}
+#msg p{margin:0;max-width:none;color:inherit;font-size:16px;line-height:1.45}#msg .alt{font-size:15px}#msg .alt a{color:var(--link);font-weight:600;display:inline-block;padding:6px 0}
+#msg #said{font-weight:600;background:var(--soft);border-radius:12px;padding:14px 16px}#msg button[disabled]{opacity:.6;cursor:default}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.hero .say{padding:52px 0 12px}.pic{min-height:400px;gap:8px}#midnight,#projects,#contact{padding-top:76px}.pj{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
@@ -341,6 +352,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b
 document.getElementById('shut').addEventListener('click',()=>z.close());
 z.addEventListener('click',e=>{if(e.target===z)z.close()});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>document.getElementById('chase').classList.toggle('off',e[e.length-1].isIntersecting),{threshold:.12}).observe(document.getElementById('contact'));
+{const f=document.getElementById('msg'),o=document.getElementById('said'),t=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();t.disabled=true;t.textContent='Sending...';o.hidden=true;
+let ok=false;try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});ok=r.ok&&(await r.json()).success===true}catch(x){}
+o.textContent=ok?"Thanks, your message has been sent. I'll reply by email.":'That didn\'t send. Please email me at shabab94tahsin@gmail.com instead.';
+o.hidden=false;t.disabled=false;t.textContent='Send message';if(ok)f.reset()})}
 const c=document.getElementById('copy');
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('shabab94tahsin@gmail.com');c.textContent='Copied'}catch(e){c.textContent='Select the address to copy'}setTimeout(()=>c.textContent='Copy email',1800)});
 }
