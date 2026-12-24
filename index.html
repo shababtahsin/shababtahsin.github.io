@@ -302,16 +302,16 @@ nav b{display:flex;align-items:center;gap:11px}
 /* front page */
 #top{scroll-margin-top:80px}.logo{color:inherit}.logo:hover{text-decoration:none!important}
 .hero{background:radial-gradient(70% 80% at 74% 38%,#6b41c9,#0000 70%),linear-gradient(#472a90 0 30%,#1b0f3b)}
-.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.hero .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px}
 .hero .say{padding:72px 0 76px;position:relative;z-index:1}
-.pic{min-height:640px;gap:12px;grid-template-columns:1fr 1fr 2.7fr 1fr 1fr}
+.pic{min-height:0;height:420px;width:460px;max-width:100%;justify-self:center;align-self:end;gap:10px;grid-template-columns:1fr 1fr 2.7fr 1fr 1fr}
 .pic i{background:linear-gradient(#7a50d6,#4a2c96 75%)!important}
 .pic i:nth-child(1),.pic i:nth-child(5){height:44%;opacity:.5}.pic i:nth-child(2),.pic i:nth-child(4){height:66%;opacity:.75}
 .pic i:nth-child(3){height:95%;background:linear-gradient(#a883f5,#6a42c6)!important}
-.pic .me{width:104%;max-width:600px;aspect-ratio:auto;height:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 26px #1b0f3b70)}
+.pic .me{width:335px;max-width:none;aspect-ratio:auto;height:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 26px #1b0f3b70)}
 .pic::after{content:"";position:absolute;inset:auto -100vw -1px;height:34%;background:linear-gradient(#1b0f3b00,#1b0f3bd0 62%,#1b0f3b);pointer-events:none}
-@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .say{padding:44px 0 28px}.pic{min-height:0;height:min(112vw,560px);max-width:560px;width:100%;margin:20px auto 0}.pic .me{width:86%}}
-@media(max-width:480px){.pic{height:400px}.pic .me{width:106%}nav div div{gap:18px}}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .say{padding:44px 0 28px}.pic{margin:20px auto 0}}
+@media(max-width:480px){.pic{height:262px;width:284px;gap:7px;min-height:0!important}.pic .me{width:204px}nav div div{gap:18px}}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.hero .say{padding:52px 0 12px}.pic{min-height:400px;gap:8px}#midnight,#projects,#contact{padding-top:76px}.pj{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
